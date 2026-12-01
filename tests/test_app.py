@@ -369,3 +369,47 @@ def test_project_page_has_tabs(client):
     page = client.get("/p/demo-app").text
     for name in ("tasks", "notes", "docs", "log"):
         assert f'data-ptab-link="{name}"' in page and f'data-ptab="{name}"' in page
+
+
+def test_password_login_emergency_switch(client):
+    import db as database
+    import settings as cfg
+
+    # With 0 passkeys, cannot disable password login
+    r = client.post("/admin/settings", data={"site_title": "Test", "password_login_disabled": "1"})
+    assert r.status_code == 303
+    assert cfg.get("password_login_disabled") == "0"
+
+    # Register 2 passkeys
+    for i in (1, 2):
+        dev = SoftAuthenticator()
+        opts = client.get("/passkey/register/options").json()
+        assert client.post("/passkey/register/verify", json={"credential": dev.register(opts["challenge"]), "name": f"Key{i}"}).status_code == 200
+
+    # Now disabling password login works
+    assert client.post("/admin/settings", data={"site_title": "Test", "password_login_disabled": "1"}).status_code == 303
+    assert cfg.get("password_login_disabled") == "1"
+
+    anon = TestClient(app, follow_redirects=False)
+    login_html = anon.get("/login").text
+    assert 'name="password"' not in login_html
+    assert anon.post("/login", data={"password": "testpassword123"}).status_code == 403
+
+    # Recovery script re-enables password login
+    from scripts.enable_password_login import main as recover_main
+    import sys
+    old_argv = sys.argv
+    try:
+        sys.argv = ["enable_password_login.py", database.DB_PATH]
+        assert recover_main() == 0
+    finally:
+        sys.argv = old_argv
+    cfg._cache.clear()
+    assert cfg.get("password_login_disabled") == "0"
+
+    # Re-enable disable-switch, then delete one passkey -> auto re-enables password login
+    assert client.post("/admin/settings", data={"site_title": "Test", "password_login_disabled": "1"}).status_code == 303
+    assert cfg.get("password_login_disabled") == "1"
+    pid = int(client.get("/admin/settings").text.split("/passkey/")[1].split("/")[0])
+    assert client.post(f"/passkey/{pid}/delete").status_code == 204
+    assert cfg.get("password_login_disabled") == "0"

@@ -14,6 +14,7 @@
 <label>{{ t('set.owner') }}<input name="owner_name" value="{{ s.owner_name }}" autocomplete="off"><small>{{ t('set.owner.help') }}</small></label>
 <label>{{ t('set.push') }}<input name="push_contact" value="{{ s.push_contact }}" autocomplete="off"><small>{{ t('set.push.help') }}</small></label>
 <label class="check"><input type="checkbox" name="proxmox_verify_tls" value="1"{% if s.proxmox_verify_tls == '1' %} checked{% endif %}> {{ t('set.px.verify') }}</label>
+<label class="check"><input type="checkbox" name="password_login_disabled" value="1"{% if s.password_login_disabled == '1' and passkeys|length >= 2 %} checked{% endif %}{% if passkeys|length < 2 %} disabled{% endif %}> {{ t('set.pw.disable') }}<br><small>{% if passkeys|length < 2 %}{{ t('set.pw.disable.need2') }}{% else %}{{ t('set.pw.disable.help') }}{% endif %}</small></label>
 <div><button class="go">{{ t('save') }}</button></div>
 </form>
 <section class="sheet"><form method="post" action="/logout"><button class="linklike">{{ _('logout') }}</button></form></section>

@@ -41,6 +41,15 @@ def admin_exists():
     return bool(settings.get("admin_hash"))
 
 
+def passkey_count():
+    with closing(db()) as con:
+        return con.execute("SELECT COUNT(*) FROM passkeys").fetchone()[0]
+
+
+def password_login_disabled():
+    return settings.get("password_login_disabled") == "1" and passkey_count() >= 2
+
+
 def _serializer():
     key = settings.get("secret_key")
     if not key:

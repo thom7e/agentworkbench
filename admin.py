@@ -46,6 +46,7 @@ def settings_save(
     github_owner: str = Form(""), github_token: str = Form(""),
     proxmox_url: str = Form(""), proxmox_token_id: str = Form(""), proxmox_token_secret: str = Form(""),
     proxmox_verify_tls: str = Form(""), owner_name: str = Form(""), push_contact: str = Form("mailto:admin@example.com"),
+    password_login_disabled: str = Form(""),
 ):
     names = [a.strip() for a in areas.splitlines() if a.strip()]
     settings.put("site_title", site_title.strip() or "AgentWorkbench")
@@ -63,6 +64,7 @@ def settings_save(
     settings.put("proxmox_verify_tls", "1" if proxmox_verify_tls else "0")
     settings.put("owner_name", owner_name.strip())
     settings.put("push_contact", push_contact.strip() or "mailto:admin@example.com")
+    settings.put("password_login_disabled", "1" if (password_login_disabled and len(passkeys.stored()) >= 2) else "0")
     return back("/admin/settings", "saved")
 
 

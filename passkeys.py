@@ -14,6 +14,7 @@ from webauthn.helpers.structs import (AuthenticatorSelectionCriteria, PublicKeyC
                                       ResidentKeyRequirement, UserVerificationRequirement)
 
 import auth
+import settings
 from db import db, now
 
 router = APIRouter(prefix="/passkey")
@@ -127,5 +128,8 @@ async def login_verify(request: Request):
 def delete(pid: int):
     with closing(db()) as con:
         con.execute("DELETE FROM passkeys WHERE id=?", (pid,))
+        remaining = con.execute("SELECT COUNT(*) FROM passkeys").fetchone()[0]
         con.commit()
+    if remaining < 2 and settings.get("password_login_disabled") == "1":
+        settings.put("password_login_disabled", "0")
     return Response(status_code=204)

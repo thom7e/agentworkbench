@@ -184,17 +184,25 @@ def login_form(request: Request, next: str = "/"):
         return RedirectResponse("/setup", status_code=303)
     if auth.valid_session(request):
         return RedirectResponse(safe_next(next), status_code=303)
-    return templates.TemplateResponse(request, "login.html", {"error": "", "next": safe_next(next)})
+    return templates.TemplateResponse(request, "login.html", {
+        "error": "", "next": safe_next(next), "pw_disabled": auth.password_login_disabled(),
+    })
 
 
 @app.post("/login")
-def login(request: Request, password: str = Form(...), next: str = Form("/")):
+def login(request: Request, password: str = Form(""), next: str = Form("/")):
+    if auth.password_login_disabled():
+        return templates.TemplateResponse(
+            request, "login.html",
+            {"error": "login.pw.disabled", "next": safe_next(next), "pw_disabled": True},
+            status_code=403,
+        )
     ip = request.client.host if request.client else "?"
     if not auth.login_allowed(ip):
-        return templates.TemplateResponse(request, "login.html", {"error": "login.locked", "next": safe_next(next)})
+        return templates.TemplateResponse(request, "login.html", {"error": "login.locked", "next": safe_next(next), "pw_disabled": False})
     if not auth.check_password(password, settings.get("admin_hash")):
         auth.login_failed(ip)
-        return templates.TemplateResponse(request, "login.html", {"error": "login.fail", "next": safe_next(next)})
+        return templates.TemplateResponse(request, "login.html", {"error": "login.fail", "next": safe_next(next), "pw_disabled": False})
     return start_session(safe_next(next))
 
 

@@ -66,10 +66,24 @@ Ist die App von außerhalb deines Heim- oder Büronetzes erreichbar, stelle sie 
 AGENTWORKBENCH_COOKIE_SECURE=1
 ```
 
-Beispiele für [Caddy](../../examples/deploy/Caddyfile) und [nginx](../../examples/deploy/nginx.conf) liegen in `examples/deploy`. Zwei Einzelheiten zählen:
+Beispiele für [Caddy](../../examples/deploy/Caddyfile), [nginx](../../examples/deploy/nginx.conf) und [Traefik](../../examples/deploy/traefik-compose.yml) liegen in `examples/deploy`. Zwei Einzelheiten zählen:
 
 - Der Proxy muss den ursprünglichen **Host**-Header durchreichen. Die App lehnt Formular-Posts ab, deren `Origin` nicht zum Host passt.
 - Anmeldeversuche werden pro Client-IP begrenzt. Uvicorn vertraut `X-Forwarded-For` standardmäßig nur von `127.0.0.1`. Läuft dein Proxy in einem anderen Container oder auf einer anderen Maschine, setze `FORWARDED_ALLOW_IPS` auf die Proxy-Adresse (oder `*`, wenn die App nur über den Proxy erreichbar ist). Sonst wirkt jede Anmeldung, als käme sie vom Proxy.
+
+### Caddy
+
+```
+workbench.example.com {
+    reverse_proxy 127.0.0.1:8000
+}
+```
+
+Caddy reicht den Host-Header durch und holt das Zertifikat selbst. Läuft Caddy in einem anderen Container, zeige auf den Containernamen (`reverse_proxy agentworkbench:8000`) und setze `FORWARDED_ALLOW_IPS` wie oben.
+
+### Traefik
+
+[`traefik-compose.yml`](../../examples/deploy/traefik-compose.yml) startet Traefik v3 und das veröffentlichte Image in einem Compose-Projekt. Traefik routet über die `Host`-Regel an den Labels, leitet HTTP auf HTTPS um und holt das Zertifikat bei Let's Encrypt. Da Traefik ein eigener Container ist, setzt das Beispiel `FORWARDED_ALLOW_IPS=*`; das ist nur sicher, wenn die App keinen eigenen veröffentlichten Port hat, wie im Beispiel. Die Beispiele folgen der Standardkonfiguration des jeweiligen Proxys und sind nicht gegen jede Version getestet.
 
 Alternativen zu einem offenen Port: ein VPN wie WireGuard oder Tailscale, oder ein Tunnel mit Zugriffsregel davor, zum Beispiel Cloudflare Tunnel mit Cloudflare Access. Die App hat eine eigene Anmeldung, aber eine zusätzliche Schicht davor kostet wenig.
 

@@ -66,10 +66,24 @@ If the app is reachable from outside your home or office network, put it behind 
 AGENTWORKBENCH_COOKIE_SECURE=1
 ```
 
-Examples for [Caddy](../examples/deploy/Caddyfile) and [nginx](../examples/deploy/nginx.conf) are in `examples/deploy`. Two details matter:
+Examples for [Caddy](../examples/deploy/Caddyfile), [nginx](../examples/deploy/nginx.conf) and [Traefik](../examples/deploy/traefik-compose.yml) are in `examples/deploy`. Two details matter:
 
 - The proxy must pass the original **Host** header. The app rejects form posts whose `Origin` does not match the host.
 - Login attempts are rate limited per client IP. Uvicorn trusts `X-Forwarded-For` only from `127.0.0.1` by default. If your proxy runs in another container or on another machine, set `FORWARDED_ALLOW_IPS` to the proxy address (or `*` if the app is only reachable through the proxy). Otherwise every login looks like it comes from the proxy.
+
+### Caddy
+
+```
+workbench.example.com {
+    reverse_proxy 127.0.0.1:8000
+}
+```
+
+Caddy passes the Host header and obtains the certificate by itself. If Caddy runs in another container, point it at the container name (`reverse_proxy agentworkbench:8000`) and set `FORWARDED_ALLOW_IPS` as above.
+
+### Traefik
+
+[`traefik-compose.yml`](../examples/deploy/traefik-compose.yml) runs Traefik v3 and the published image in one Compose project. Traefik routes by the `Host` rule on the labels, redirects HTTP to HTTPS and gets the certificate from Let's Encrypt. Because Traefik is a separate container, the example sets `FORWARDED_ALLOW_IPS=*`; this is only safe when the app has no published port of its own, as in the example. These examples follow the standard configuration of each proxy and are not tested against every version.
 
 Alternatives to opening a port: a VPN such as WireGuard or Tailscale, or a tunnel with an access policy in front, for example Cloudflare Tunnel with Cloudflare Access. The app has its own login, but an extra layer in front costs little.
 

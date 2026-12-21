@@ -2,6 +2,10 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow tags.
 
+## [0.1.3] - 2026-12-21
+### Added
+- Optional MCP server (`examples/mcp-server`) exposing the HTTP API as tools: overview, briefing, open_tasks, add_task, complete_task, add_note, add_log, search.
+
 ## [0.1.2] - 2026-12-21
 ### Changed
 - Dependencies: `webauthn` 3, `nh3` 0.3.8, `pywebpush` 2.5, dev: `pytest` 9.2, `httpx` 0.29.

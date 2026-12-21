@@ -1,0 +1,32 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. ...\n2. ...\n3. ..."
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: v0.1.0
+  - type: dropdown
+    id: install
+    attributes:
+      label: Installation
+      options: [Docker Compose, docker run, Python + systemd, Other]
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Remove tokens, hostnames and personal data before pasting.
+      render: shell

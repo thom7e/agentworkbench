@@ -293,7 +293,7 @@ class SoftAuthenticator:
         from cryptography.hazmat.primitives.asymmetric import ec
 
         self.key = ec.generate_private_key(ec.SECP256R1())
-        self.cred_id = b"cred-" + hashlib.sha256(rp_id.encode()).digest()[:10]
+        self.cred_id = b"cred-" + os.urandom(10)
         self.rp_hash = hashlib.sha256(rp_id.encode()).digest()
         self.count = 0
 

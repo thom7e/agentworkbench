@@ -112,7 +112,7 @@ One FastAPI process, one SQLite file, no build step. English and German interfac
 - **Notes as memory**: timestamped notes from you or an agent, pinnable. Agents get the pinned and the latest notes with every briefing.
 
 **For agents**
-- A compact **briefing** per project (Markdown, short), a small **HTTP API** with revocable tokens, and a ready-made [Claude Code skill](examples/claude-code).
+- A compact **briefing** per project (Markdown, short), a small **HTTP API** with revocable tokens, and a ready-made [Claude Code skill](examples/claude-code) and an optional [MCP server](examples/mcp-server).
 
 **Phone and desktop**
 - **Phone app**: add it to the home screen. It reads offline, has a quick-add button with an offline queue, swipe to tick off, pull to refresh and web push.

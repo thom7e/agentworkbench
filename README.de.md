@@ -1,4 +1,6 @@
 [![CI](https://github.com/thom7e/agentworkbench/actions/workflows/ci.yml/badge.svg)](https://github.com/thom7e/agentworkbench/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/thom7e/agentworkbench)](https://github.com/thom7e/agentworkbench/releases)
+[![Docker image](https://img.shields.io/badge/docker-ghcr.io-2496ED?logo=docker&logoColor=white)](https://github.com/thom7e/agentworkbench/pkgs/container/agentworkbench)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Self-hosted](https://img.shields.io/badge/self--hosted-FastAPI%20%2B%20SQLite-informational)
 

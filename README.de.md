@@ -72,7 +72,7 @@ Gemessen, nicht geschätzt: dieselben fünf Projektfragen, einmal aus Markdown-N
 
 | Projekte | Variante | Richtig | Tokens je Frage | Schritte | Kosten |
 |---|---|---|---|---|---|
-| 12 | Markdown-Dateien | 24 / 25 | 18.300 | 3,7 | 0,0076 $ |
+| 12 | Markdown-Dateien | 25 / 25 | 18.300 | 3,7 | 0,0076 $ |
 | 12 | **AgentWorkbench** | 25 / 25 | **9.800** (-47 %) | 2,8 | 0,0055 $ (-28 %) |
 | 60 | Markdown-Dateien | 25 / 25 | 18.900 | 4,0 | 0,0121 $ |
 | 60 | **AgentWorkbench** | 25 / 25 | **12.000** (-36 %) | 2,8 | 0,0076 $ (-37 %) |

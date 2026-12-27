@@ -6,7 +6,7 @@
   "summary": {
     "files": {
       "runs": 25,
-      "correct": 24,
+      "correct": 25,
       "tool_tokens_median": 228,
       "total_tokens_median": 16992,
       "turns_median": 4,
@@ -217,7 +217,7 @@
       "mode": "files",
       "task": "p1-all",
       "run": 2,
-      "correct": false,
+      "correct": true,
       "turns": 2,
       "tool_tokens": 136,
       "total_tokens": 10717,

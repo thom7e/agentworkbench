@@ -2,7 +2,8 @@
   {
     "id": "p1-all",
     "question": "Which open tasks with priority 1 (P1) exist across all projects? List every one.",
-    "must_contain": ["order form", "reminder e-mail", "time zone", "restore test", "heating curve"]
+    "must_contain": ["reminder e-mail", "time zone", "restore test", "heating curve"],
+    "must_match": ["order[- ]form"]
   },
   {
     "id": "most-p1",
@@ -17,7 +18,10 @@
   {
     "id": "decision",
     "question": "Why did we decide against online payment on the bakery website?",
-    "must_contain": ["pick", "fees"]
+    "must_match": [
+      "\\bpay(s|ing|ment)?\\b((?!online)[^.;]){0,40}\\b(when|at|on|upon)\\b[^.;]{0,30}\\bpick",
+      "(\\bnot\\b|n['’]t\\b|\\bavoid|\\bwithout\\b|\\bno\\b)[^.;]{0,60}\\bfees\\b"
+    ]
   },
   {
     "id": "start-work",

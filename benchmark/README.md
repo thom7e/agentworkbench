@@ -10,7 +10,7 @@ Mean per question, 25 runs per row (5 questions, 5 repeats). Model `claude-sonne
 
 | Projects | Variant | Correct | Tokens | Steps | Cost |
 |---|---|---|---|---|---|
-| 12 | Markdown files | 24 / 25 | 18,300 | 3.7 | $0.0076 |
+| 12 | Markdown files | 25 / 25 | 18,300 | 3.7 | $0.0076 |
 | 12 | AgentWorkbench | 25 / 25 | **9,800** (-47 %) | 2.8 | $0.0055 (-28 %) |
 | 60 | Markdown files | 25 / 25 | 18,900 | 4.0 | $0.0121 |
 | 60 | AgentWorkbench | 25 / 25 | **12,000** (-36 %) | 2.8 | $0.0076 (-37 %) |
@@ -53,9 +53,9 @@ python benchmark/run_benchmark.py --runs 5 --extra 0  --url http://127.0.0.1:879
 python benchmark/run_benchmark.py --runs 5 --extra 48 --url http://127.0.0.1:8792 --out benchmark/results-60.json
 ```
 
-The runner starts each agent with `--safe-mode`, so your own `CLAUDE.md`, skills and hooks do not leak in. Answers are checked against keywords in `tasks.json`. `results-*.json` hold every single run including the answer text.
+The runner starts each agent with `--safe-mode`, so your own `CLAUDE.md`, skills and hooks do not leak in. Answers are checked against keywords and patterns in `tasks.json`; `tests/test_benchmark.py` checks the scoring against the saved answers. (Until 2026-12-27 one correct Markdown answer at 12 projects was counted as wrong because it said "order-form" instead of "order form".) `results-*.json` hold every single run including the answer text.
 
-Files: `tasks.json` (questions and expected keywords), `build_fixture.py` (writes the Markdown baseline), `dataset.py` (filler projects), `run_benchmark.py` (runner and summary).
+Files: `tasks.json` (questions and expected keywords or patterns), `build_fixture.py` (writes the Markdown baseline), `dataset.py` (filler projects), `run_benchmark.py` (runner and summary).
 
 ---
 
@@ -69,7 +69,7 @@ Mittelwert je Frage, 25 Läufe je Zeile (5 Fragen, 5 Wiederholungen). Modell `cl
 
 | Projekte | Variante | Richtig | Tokens | Schritte | Kosten |
 |---|---|---|---|---|---|
-| 12 | Markdown-Dateien | 24 / 25 | 18.300 | 3,7 | 0,0076 $ |
+| 12 | Markdown-Dateien | 25 / 25 | 18.300 | 3,7 | 0,0076 $ |
 | 12 | AgentWorkbench | 25 / 25 | **9.800** (-47 %) | 2,8 | 0,0055 $ (-28 %) |
 | 60 | Markdown-Dateien | 25 / 25 | 18.900 | 4,0 | 0,0121 $ |
 | 60 | AgentWorkbench | 25 / 25 | **12.000** (-36 %) | 2,8 | 0,0076 $ (-37 %) |

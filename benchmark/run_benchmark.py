@@ -10,6 +10,7 @@ Needs the Claude Code CLI (run with --safe-mode, so your own CLAUDE.md, skills a
 import argparse
 import json
 import os
+import re
 import statistics
 import subprocess
 import sys
@@ -46,6 +47,11 @@ def text_of(content):
     return "".join(c.get("text", "") for c in content if isinstance(c, dict))
 
 
+def is_correct(task, answer):
+    return (all(k.lower() in answer.lower() for k in task.get("must_contain", []))
+            and all(re.search(p, answer, re.IGNORECASE) for p in task.get("must_match", [])))
+
+
 def run_one(job):
     mode, task, n, cwd, model, url, token = job
     prompt = HINT[mode].format(url=url, token=token) + "\n\nQuestion: " + task["question"]
@@ -69,7 +75,7 @@ def run_one(job):
     u = result.get("usage", {})
     total = sum(u.get(k, 0) for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens",
                                       "output_tokens"))
-    ok = all(k.lower() in answer.lower() for k in task["must_contain"])
+    ok = is_correct(task, answer)
     row = dict(mode=mode, task=task["id"], run=n, correct=ok, turns=result.get("num_turns"),
                tool_tokens=round(tool_chars / CHARS_PER_TOKEN), total_tokens=total,
                cost_usd=result.get("total_cost_usd"), seconds=round(result.get("duration_ms", 0) / 1000, 1),
